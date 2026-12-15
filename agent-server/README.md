@@ -1,6 +1,6 @@
 # CommercePilot A2A server
 
-This is the server-side component that the GitHub Pages browser client cannot provide. It implements an authenticated A2A JSON-RPC `message/send` endpoint and publishes an Agent Card at `/.well-known/agent-card.json`.
+This is the server-side component that the GitHub Pages browser client cannot provide. It implements authenticated A2A JSON-RPC and MCP Streamable HTTP-style JSON-RPC endpoints, plus a direct triage API. It publishes an Agent Card at `/.well-known/agent-card.json`.
 
 ## What it does
 - Publishes CommercePilot's identity and order-exception triage skill.
@@ -24,7 +24,7 @@ This is the server-side component that the GitHub Pages browser client cannot pr
 4. Deploy with `wrangler deploy`.
 5. Test `https://YOUR-WORKER.workers.dev/health`.
 6. Open `https://YOUR-WORKER.workers.dev/.well-known/agent-card.json`.
-7. In the CommercePilot website's Agent Network page, enter the Worker URL and the same bearer token, then send a test message.
+7. In the CommercePilot website's Agent Network page, enter the Worker URL and the same bearer token, then send a test A2A message or connect an MCP client to `/mcp`.\n\nThe repository also contains a manual GitHub Actions deployment workflow at **Actions → Deploy CommercePilot Worker → Run workflow**. It requires repository Actions secrets named `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, plus Worker secrets `AGENT_API_TOKEN` and `OPENAI_API_KEY` set in Cloudflare. The manual workflow does not create or reveal secrets.
 
 ## Current status
 Source code is committed in this repository, but this Worker is **not deployed** by GitHub Pages or by this repository commit. A Cloudflare account, deployment authorization, and secrets are required before it can accept real partner requests. OpenAI API usage may incur charges; do not configure it without approving that cost.
