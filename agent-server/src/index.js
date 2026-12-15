@@ -110,7 +110,7 @@ export default {
       return json(agentCard(request, env));
     }
 
-    if (request.method !== "POST" || (url.pathname !== "/" && url.pathname !== "/a2a")) {
+    if (request.method !== "POST" || !["/", "/a2a", "/api/triage"].includes(url.pathname)) {
       return json({ error: "Not found" }, 404);
     }
 
@@ -119,6 +119,21 @@ export default {
     }
     if (request.headers.get("Authorization") !== `Bearer ${env.AGENT_API_TOKEN}`) {
       return json({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "Unauthorized" } }, 401);
+    }
+
+    if (url.pathname === "/api/triage") {
+      let body;
+      try { body = await request.json(); }
+      catch { return json({ error: "Invalid JSON body" }, 400); }
+      const caseText = typeof body?.caseText === "string" ? body.caseText.trim() : "";
+      if (!caseText) return json({ error: "caseText is required" }, 400);
+      if (caseText.length > 8000) return json({ error: "Case text exceeds 8,000 characters" }, 413);
+      try {
+        const result = await runTriage(caseText, env);
+        return json({ result, generatedAt: new Date().toISOString(), mode: env.OPENAI_API_KEY ? "ai" : "configuration-required" });
+      } catch (error) {
+        return json({ error: "Triage failed", detail: String(error.message || error).slice(0, 500) }, 502);
+      }
     }
 
     let rpc;
