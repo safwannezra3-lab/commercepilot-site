@@ -30,7 +30,14 @@ This is the server-side component that the GitHub Pages browser client cannot pr
 Source code is committed in this repository, but this Worker is **not deployed** by GitHub Pages or by this repository commit. A Cloudflare account, deployment authorization, and secrets are required before it can accept real partner requests. OpenAI API usage may incur charges; do not configure it without approving that cost.
 
 ## Protocol
-A2A JSON-RPC endpoint: `POST /` or `POST /a2a`
-Supported method: `message/send`
-Agent Card: `GET /.well-known/agent-card.json`
-Health: `GET /health`
+
+- A2A JSON-RPC endpoint: `POST / or /a2a`
+- A2A method: `message/send`
+- MCP endpoint: `POST /mcp`
+- MCP methods: `initialize`, `ping`, `tools/list`, `tools/call`
+- MCP tool: `triage_order_exception`, requiring `caseText`
+- Dashboard endpoint: `POST /api/triage` with JSON `{"caseText":"..."}`
+- Agent Card: `GET /.well-known/agent-card.json`
+- Health: `GET /health`
+
+All POST endpoints require `Authorization: Bearer YOUR_AGENT_API_TOKEN`. AI-assisted results require `OPENAI_API_KEY`. Without it, the server reports that AI is not configured; it does not fabricate an analysis.
