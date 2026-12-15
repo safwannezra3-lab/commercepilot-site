@@ -1,0 +1,36 @@
+# CommercePilot A2A server
+
+This is the server-side component that the GitHub Pages browser client cannot provide. It implements an authenticated A2A JSON-RPC `message/send` endpoint and publishes an Agent Card at `/.well-known/agent-card.json`.
+
+## What it does
+- Publishes CommercePilot's identity and order-exception triage skill.
+- Accepts authenticated A2A text requests.
+- Uses the OpenAI Responses API when configured.
+- Returns a human-reviewed triage recommendation and reply draft.
+- Exposes `/health` to report service configuration.
+
+## Safety boundaries
+- No live Shopify/WooCommerce/carrier/helpdesk connections.
+- No customer messaging, refunds, order/address changes, purchases, or external side effects.
+- Do not submit personal data, credentials, payment details, or full order IDs.
+- A2A requests require a bearer token. Share it only with explicitly authorized partner systems.
+
+## Deploy (Cloudflare Workers)
+1. Create a Cloudflare account and install Wrangler locally: `npm install -g wrangler`.
+2. From this directory run `wrangler login`.
+3. Set secrets (never commit them):
+   - `wrangler secret put AGENT_API_TOKEN` — use a long random token.
+   - `wrangler secret put OPENAI_API_KEY` — requires an OpenAI API key and billing/usage authorization.
+4. Deploy with `wrangler deploy`.
+5. Test `https://YOUR-WORKER.workers.dev/health`.
+6. Open `https://YOUR-WORKER.workers.dev/.well-known/agent-card.json`.
+7. In the CommercePilot website's Agent Network page, enter the Worker URL and the same bearer token, then send a test message.
+
+## Current status
+Source code is committed in this repository, but this Worker is **not deployed** by GitHub Pages or by this repository commit. A Cloudflare account, deployment authorization, and secrets are required before it can accept real partner requests. OpenAI API usage may incur charges; do not configure it without approving that cost.
+
+## Protocol
+A2A JSON-RPC endpoint: `POST /` or `POST /a2a`
+Supported method: `message/send`
+Agent Card: `GET /.well-known/agent-card.json`
+Health: `GET /health`
