@@ -81,3 +81,45 @@ test("OPTIONS preflight allows authenticated browser requests", async () => {
   assert.equal(response.status, 204);
   assert.match(response.headers.get("Access-Control-Allow-Headers"), /Authorization/i);
 });
+
+test("MCP initialize negotiates protocol and advertises tools", async () => {
+  const response = await call("/mcp", {
+    method: "POST", token: "correct-token",
+    body: { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26" } },
+    env: { AGENT_API_TOKEN: "correct-token" }
+  });
+  assert.equal(response.status, 200);
+  const data = await response.json();
+  assert.equal(data.result.protocolVersion, "2025-03-26");
+  assert.equal(data.result.serverInfo.name, "commercepilot-agent");
+});
+
+test("MCP tools/list publishes the order triage tool", async () => {
+  const response = await call("/mcp", {
+    method: "POST", token: "correct-token",
+    body: { jsonrpc: "2.0", id: 2, method: "tools/list" },
+    env: { AGENT_API_TOKEN: "correct-token" }
+  });
+  const data = await response.json();
+  assert.equal(data.result.tools[0].name, "triage_order_exception");
+});
+
+test("MCP tools/call runs triage without pretending AI is configured", async () => {
+  const response = await call("/mcp", {
+    method: "POST", token: "correct-token",
+    body: { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "triage_order_exception", arguments: { caseText: "Anonymous delivery delay" } } },
+    env: { AGENT_API_TOKEN: "correct-token" }
+  });
+  const data = await response.json();
+  assert.equal(data.result.isError, false);
+  assert.match(data.result.content[0].text, /OPENAI_API_KEY/);
+});
+
+test("MCP endpoint rejects requests without bearer authentication", async () => {
+  const response = await call("/mcp", {
+    method: "POST",
+    body: { jsonrpc: "2.0", id: 4, method: "tools/list" },
+    env: { AGENT_API_TOKEN: "correct-token" }
+  });
+  assert.equal(response.status, 401);
+});
