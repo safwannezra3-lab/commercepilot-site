@@ -2,6 +2,11 @@ name: Deploy CommercePilot Worker
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "agent-server/**"
+      - ".github/workflows/deploy-commercepilot-worker.yml"
 
 permissions:
   contents: read
@@ -13,19 +18,17 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate deployment credentials
+      - name: Validate Cloudflare API token
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           test -n "$CF_TOKEN" || { echo "Missing repository secret: CLOUDFLARE_API_TOKEN"; exit 1; }
-          test -n "$CF_ACCOUNT" || { echo "Missing repository secret: CLOUDFLARE_ACCOUNT_ID"; exit 1; }
 
-      - name: Deploy existing Cloudflare Worker
+      - name: Deploy CommercePilot Worker
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          accountId: "4aaa31515230b308ef79d980d7232fc1"
           workingDirectory: agent-server
           command: deploy
 
