@@ -1,22 +1,25 @@
-# CommercePilot AI — GitHub Pages starter
+# CommercePilot AI — Early pilot site
 
-This folder contains a static landing page. It can be published free with GitHub Pages.
+Public pilot landing page: https://safwannezra3-lab.github.io/commercepilot-site/
 
-## Before publishing
-1. Open `index.html`.
-2. Replace `hello@commercepilot.ai` with an email address you control (search/replace all occurrences).
-3. Check every claim and contact detail.
-4. Do not claim Shopify/WooCommerce integration, live AI automation, or customer results until these exist and are tested.
+Contact: rafaizannezra12@gmail.com
 
-## Publish with GitHub Pages
-1. Sign in to GitHub and create a new **public** repository, for example `commercepilot-site`.
-2. Upload `index.html` and this `README.md` to the repository root.
-3. Open repository **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then Save.
-6. Wait for GitHub Pages to show the published URL. Open it in a private/incognito browser to verify.
+## What this is
+A landing page and early-stage pilot concept for a human-reviewed order-exception workflow: organize WISMO, delivery delays, missing parcels, and damaged-item cases; prepare draft replies; and flag sensitive issues for a person.
 
-No paid domain or hosting is required. A public repository makes the page source visible. Do not upload customer data, passwords, API keys, or private business documents.
+## Current product truth
+The public site is live on GitHub Pages. The product is not a production SaaS. The local prototype is illustrative and is not connected to Shopify, WooCommerce, carriers, helpdesks, email, or messaging. There is no connected AI model or production database. It does not send messages, issue refunds, or modify orders.
 
-## Product truth / current limitations
-This is a marketing landing page for an early pilot concept. The current local MVP is a prototype, not a production SaaS. It has no live Shopify/WooCommerce, carrier, email, or messaging integration; no connected AI model; no cloud database; and it does not send messages, issue refunds, or change orders. The page intentionally describes human-reviewed workflows and avoids claiming these capabilities already exist.
+## Pilot boundaries
+The first discovery pilot uses fictional or anonymized examples only. Do not email or upload customer names, emails, phone numbers, addresses, payment details, passwords, access tokens, or full order IDs. Any live integration, paid work, or processing of customer data requires a separate written scope and explicit agreement.
+
+## Repository contents
+- `index.html` — public landing page.
+- `PILOT-PLAN.md` — discovery workflow, partner profile, safety rules, and success measures.
+- `LAUNCH-CHECKLIST.md` — current launch status and remaining founder actions.
+- `outreach-email.txt` — email outreach draft.
+- `outreach-linkedin.txt` — short direct-message draft.
+- `sample-cases.csv` — fictional demonstration cases only.
+
+## Hosting
+Hosted on GitHub Pages from branch `main`, free default GitHub Pages domain. Do not upload customer data, secrets, passwords, or API keys to this public repository.
