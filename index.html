@@ -3,34 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Human-reviewed order exception operations for e-commerce teams. Organize delivery issues and prepare customer reply drafts with CommercePilot AI.">
+  <meta name="description" content="Human-reviewed order exception operations for e-commerce teams. Triage delivery issues and prepare customer reply drafts with CommercePilot AI.">
   <meta property="og:title" content="CommercePilot AI | Order exception operations">
-  <meta property="og:description" content="Organize order issues, prepare policy-aware reply drafts, and keep people in control.">
+  <meta property="og:description" content="A clearer workflow for delivery exceptions, missing parcels, damaged items and WISMO cases.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#142033">
   <title>CommercePilot AI | Order operations for online stores</title>
   <style>
-    :root{--ink:#142033;--muted:#5d6b7d;--blue:#2457d6;--pale:#f3f6fb;--line:#e1e7f0}
-    *{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff}
+    :root{--ink:#142033;--muted:#5d6b7d;--blue:#2457d6;--pale:#f3f6fb;--line:#e1e7f0;--green:#176b50;--amber:#925b00}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff}
     .wrap{max-width:1080px;margin:auto;padding:0 24px}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
     .brand{font-weight:800;letter-spacing:-.04em;font-size:22px}.brand span{color:var(--blue)}.nav a,.button{color:inherit;text-decoration:none;font-weight:650}
-    .hero{padding:86px 0 72px;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+    .hero{padding:78px 0 68px;display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
     .eyebrow{color:var(--blue);font-weight:750;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
-    h1{font-size:clamp(40px,6vw,66px);line-height:1.04;letter-spacing:-.055em;margin:14px 0 20px}
+    h1{font-size:clamp(40px,6vw,64px);line-height:1.04;letter-spacing:-.055em;margin:14px 0 20px}
     .lead{font-size:19px;color:var(--muted);max-width:650px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.button{display:inline-block;padding:13px 19px;border-radius:10px;background:var(--blue);color:white}
-    .button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
-    .panel{background:var(--pale);border:1px solid var(--line);border-radius:18px;padding:24px}
-    .case{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0}
-    .tag{font-size:11px;font-weight:750;color:#9a5a00;background:#fff3d8;padding:4px 8px;border-radius:20px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.button{display:inline-block;padding:12px 18px;border-radius:10px;background:var(--blue);color:white;border:0;cursor:pointer;font:inherit;font-weight:700}
+    .button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #91b3ff;outline-offset:3px}
+    .panel{background:var(--pale);border:1px solid var(--line);border-radius:18px;padding:22px}
+    .case{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:11px 0}
+    .tag{font-size:11px;font-weight:750;color:var(--amber);background:#fff3d8;padding:4px 8px;border-radius:20px}
     .case strong{display:block;margin:7px 0 3px}.small{font-size:13px;color:var(--muted)}
-    section{padding:62px 0;border-top:1px solid var(--line)}h2{font-size:34px;letter-spacing:-.04em;margin:0 0 12px}
-    .sub{color:var(--muted);max-width:680px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-    .tile{border:1px solid var(--line);border-radius:14px;padding:21px}.tile h3{margin:0 0 8px;font-size:18px}.tile p{margin:0;color:var(--muted)}
-    .steps{counter-reset:s}.step{padding:16px 0;border-bottom:1px solid var(--line)}.step b:before{counter-increment:s;content:counter(s) ". ";color:var(--blue)}
-    .cta{background:var(--ink);color:white;border-radius:18px;padding:36px}.cta p{color:#c6d0df}
-    footer{padding:28px 0;color:var(--muted);font-size:13px}
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0}.grid{grid-template-columns:1fr}h1{font-size:46px}.nav{height:64px}}
+    section{padding:58px 0;border-top:1px solid var(--line)}h2{font-size:34px;line-height:1.15;letter-spacing:-.04em;margin:0 0 12px}
+    .sub{color:var(--muted);max-width:700px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+    .tile{border:1px solid var(--line);border-radius:14px;padding:20px}.tile h3{margin:0 0 8px;font-size:18px}.tile p{margin:0;color:var(--muted)}
+    .demo-shell{margin-top:25px;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:.8fr 1.2fr}
+    .demo-list{padding:20px;background:var(--pale);border-right:1px solid var(--line)}.demo-list h3{margin:0 0 12px}
+    .case-button{width:100%;text-align:left;padding:13px;margin:7px 0;background:white;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;cursor:pointer}
+    .case-button[aria-pressed=true]{border:2px solid var(--blue);padding:12px;background:#f8faff}
+    .demo-result{padding:24px}.result-label{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+    .result-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}.pill{display:inline-block;border-radius:99px;background:#edf2ff;color:#2449a4;padding:5px 10px;font-size:12px;font-weight:750}
+    .reply{white-space:pre-wrap;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:8px}
+    .notice{background:#fff8e8;border-left:3px solid #d69a2d;padding:12px 14px;border-radius:6px;color:#654713;font-size:13px;margin-top:16px}
+    .steps{counter-reset:s}.step{padding:15px 0;border-bottom:1px solid var(--line)}.step b:before{counter-increment:s;content:counter(s) ". ";color:var(--blue)}
+    .cta{background:var(--ink);color:white;border-radius:18px;padding:34px}.cta p{color:#c6d0df}footer{padding:28px 0;color:var(--muted);font-size:13px}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:54px 0}.grid{grid-template-columns:1fr}.demo-shell{grid-template-columns:1fr}.demo-list{border-right:0;border-bottom:1px solid var(--line)}h1{font-size:45px}.nav{height:64px}}
   </style>
 </head>
 <body>
@@ -39,33 +46,83 @@
   <div class="wrap hero">
     <div>
       <div class="eyebrow">Order exception operations</div>
-      <h1>Resolve order issues with more clarity and less busywork.</h1>
-      <p class="lead">CommercePilot helps e-commerce teams organize delivery and fulfillment cases, prepare policy-aware customer replies, and route sensitive issues to a person.</p>
-      <div class="actions"><a class="button" href="mailto:rafaizannezra12@gmail.com?subject=CommercePilot%20pilot%20enquiry">Discuss a pilot</a><a class="button secondary" href="#how">How it works</a></div>
-      <p class="small">Early pilot product. Human review remains in control. No automated refunds or customer messages.</p>
+      <h1>Make order-support work easier to see, sort and resolve.</h1>
+      <p class="lead">CommercePilot is designed to help e-commerce teams organize delivery and fulfillment exceptions, prepare customer reply drafts, and send sensitive cases to a person for review.</p>
+      <div class="actions"><a class="button" href="#demo">Try the sample workflow</a><a class="button secondary" href="#contact">Discuss a pilot</a></div>
+      <p class="small">Early-stage pilot concept. Human review stays in control. No automated refunds, order changes or customer messages.</p>
     </div>
-    <div class="panel" aria-label="Illustrative order case dashboard">
-      <div class="small">ILLUSTRATIVE CASE QUEUE</div>
-      <div class="case"><span class="tag">HIGH PRIORITY</span><strong>Package marked delivered, customer cannot find it</strong><div class="small">Delivery exception · Human review recommended</div></div>
-      <div class="case"><span class="tag">NEEDS REVIEW</span><strong>Item arrived damaged</strong><div class="small">Returns / replacement · Check store policy</div></div>
-      <div class="case"><span class="tag">STANDARD</span><strong>Where is my order?</strong><div class="small">Tracking inquiry · Draft reply ready for review</div></div>
-      <div class="small">Example interface only — not connected to a live store.</div>
+    <div class="panel" aria-label="Illustrative order case queue">
+      <div class="small">EXAMPLE CASE QUEUE</div>
+      <div class="case"><span class="tag">HIGH PRIORITY</span><strong>Marked delivered, customer cannot find parcel</strong><div class="small">Delivery exception · Human review</div></div>
+      <div class="case"><span class="tag">POLICY CHECK</span><strong>Item arrived damaged</strong><div class="small">Returns / replacement · Check policy</div></div>
+      <div class="case"><span class="tag">STANDARD</span><strong>Customer asks where their order is</strong><div class="small">WISMO · Draft for review</div></div>
+      <div class="small">Illustrative examples only — not connected to a live store.</div>
     </div>
   </div>
-  <section><div class="wrap"><h2>Built around the cases that interrupt your day.</h2><p class="sub">Instead of another generic chatbot, start with a clear workflow for order-related exceptions.</p>
-    <div class="grid">
-      <div class="tile"><h3>Spot the issue</h3><p>Organize WISMO, delivery exceptions, missing parcels, and damaged-item reports in one queue.</p></div>
-      <div class="tile"><h3>Prepare a reply</h3><p>Create a draft that your team can check against order details and your store policy.</p></div>
-      <div class="tile"><h3>Escalate safely</h3><p>Flag complaints and sensitive cases for human handling before any action is taken.</p></div>
+
+  <section id="demo"><div class="wrap">
+    <div class="eyebrow">Interactive example</div><h2>See how an order issue could be handled.</h2>
+    <p class="sub">Choose a fictional case. The sample shows a suggested category, handling priority and a reply draft. It uses simple demonstration rules, not a connected AI system or live order data.</p>
+    <div class="demo-shell">
+      <div class="demo-list">
+        <h3>Sample cases</h3>
+        <button class="case-button" data-case="delivered" aria-pressed="true">📦 Marked delivered, not found</button>
+        <button class="case-button" data-case="wismo" aria-pressed="false">🚚 Where is my order? (WISMO)</button>
+        <button class="case-button" data-case="damaged" aria-pressed="false">📦 Item arrived damaged</button>
+        <button class="case-button" data-case="late" aria-pressed="false">⏳ Tracking has not updated</button>
+      </div>
+      <div class="demo-result" aria-live="polite">
+        <div class="result-label">Suggested triage</div>
+        <h3 id="case-title">Marked delivered, customer cannot find parcel</h3>
+        <div class="result-row"><span class="pill" id="case-type">Delivery exception</span><span class="pill" id="case-priority">High priority</span><span class="pill" id="case-route">Human review</span></div>
+        <div class="result-label">Why this route?</div><p id="case-reason">A delivered scan with a missing parcel can require carrier investigation. Do not assume the parcel is safely received.</p>
+        <div class="result-label">Example customer reply draft</div>
+        <div class="reply" id="case-reply">Hi there,
+
+I'm sorry your parcel hasn't turned up even though tracking shows it as delivered. Please check any safe place or with neighbours, if you haven't already. We'll review the delivery details and follow up on the next steps.
+
+Thank you for your patience.</div>
+        <div class="notice"><strong>Human check required:</strong> verify the actual tracking record and store policy before using any draft. This demo does not look up orders, contact carriers, issue refunds or send messages.</div>
+      </div>
     </div>
   </div></section>
-  <section id="how"><div class="wrap"><h2>A practical, human-reviewed workflow.</h2><div class="sub">The pilot is designed to test the workflow with a small number of real cases before deeper integrations are built.</div>
-    <div class="step"><b>Share a sample</b> — provide a small, anonymized set of order-support cases.</div>
-    <div class="step"><b>Review the triage</b> — assess categories, priorities, and suggested responses together.</div>
-    <div class="step"><b>Decide what to automate</b> — identify safe next steps based on your actual policies and feedback.</div>
+
+  <section><div class="wrap"><h2>Designed for the exceptions that consume support time.</h2><p class="sub">Start with a narrow, measurable workflow rather than promising to automate every customer-service task.</p>
+    <div class="grid">
+      <div class="tile"><h3>Spot the issue</h3><p>Group WISMO, delivery exceptions, missing parcels and damaged-item reports into consistent case types.</p></div>
+      <div class="tile"><h3>Prepare a reply</h3><p>Draft a response that a team member checks against verified order information and the store's own policy.</p></div>
+      <div class="tile"><h3>Escalate safely</h3><p>Flag complaints, uncertain delivery outcomes and policy-sensitive cases for human handling.</p></div>
+    </div>
   </div></section>
-  <section><div class="wrap"><h2>Safe starting point for a pilot.</h2><p class="sub">The first review can use fictional or anonymized examples. No store connection is required for an initial workflow review.</p><div class="grid"><div class="tile"><h3>What to share</h3><p>A few examples of issue types, tracking states, and the store policy that applies.</p></div><div class="tile"><h3>What not to share</h3><p>Do not email customer names, email addresses, phone numbers, delivery addresses, full order IDs, payment details, or other personal data.</p></div><div class="tile"><h3>What happens next</h3><p>We review the workflow together and agree on a small, human-reviewed pilot scope before any deeper build.</p></div></div></div></section>
-  <section><div class="wrap"><div class="cta" id="contact"><h2>Interested in an early pilot?</h2><p>We are speaking with small e-commerce teams to understand their order-support workflow. Tell us what platform you use and which order issues take the most time.</p><a class="button" href="mailto:rafaizannezra12@gmail.com?subject=CommercePilot%20early%20pilot&body=Hi%20CommercePilot%2C%0A%0AOur%20store%20uses%3A%0AThe%20order%20issues%20we%20handle%20most%3A%0AApproximate%20monthly%20order%20volume%3A%0A%0AThanks">Email about a pilot</a><p class="small">Contact: rafaizannezra12@gmail.com</p></div></div></section>
+  <section id="how"><div class="wrap"><h2>A small pilot with measurable outcomes.</h2><p class="sub">The first step is to test whether this workflow solves a costly, frequent problem for your store.</p>
+    <div class="step"><b>Map the current process</b> — understand ticket volume, tools, issue mix and where cases get stuck.</div>
+    <div class="step"><b>Test a small sample</b> — review 5–10 fictional or safely anonymized cases for classification, draft usefulness and escalation quality.</div>
+    <div class="step"><b>Measure before building deeper</b> — compare handling time, rework, escalation accuracy and team feedback; only then define integration requirements.</div>
+  </div></section>
+  <section><div class="wrap"><h2>Privacy-conscious by design for early discovery.</h2><div class="grid"><div class="tile"><h3>Safe examples</h3><p>Use fictional scenarios or carefully anonymized issue descriptions and policy excerpts.</p></div><div class="tile"><h3>Do not send</h3><p>Customer names, emails, phone numbers, delivery addresses, full order IDs, payment data or login credentials.</p></div><div class="tile"><h3>Current limitations</h3><p>No live Shopify/WooCommerce connection, carrier lookup, helpdesk integration, production AI or automatic actions are available today.</p></div></div></div></section>
+  <section><div class="wrap"><div class="cta" id="contact"><h2>Does this match a problem your team has?</h2><p>We're seeking feedback from small e-commerce teams. Tell us your platform, the order issues that take the most time, and roughly how often they occur. No commitment is required.</p><a class="button" href="mailto:rafaizannezra12@gmail.com?subject=CommercePilot%20workflow%20discussion&body=Hi%20CommercePilot%2C%0A%0AOur%20store%20platform%3A%0AMost%20time-consuming%20order%20issues%3A%0AApproximate%20monthly%20order%20volume%3A%0AHow%20we%20handle%20these%20today%3A%0A%0AThanks">Discuss the workflow by email</a><p class="small">Contact: rafaizannezra12@gmail.com</p></div></div></section>
 </main>
-<footer class="wrap">© 2026 CommercePilot AI · Early-stage product. Capabilities and integrations are subject to pilot validation.</footer>
+<footer class="wrap">© 2026 CommercePilot AI · Early-stage concept. Capabilities and integrations are subject to validation.</footer>
+<script>
+(function(){
+  const cases = {
+    delivered:{title:"Marked delivered, customer cannot find parcel",type:"Delivery exception",priority:"High priority",route:"Human review",reason:"A delivered scan with a missing parcel can require carrier investigation. Do not assume the parcel is safely received.",reply:"Hi there,\n\nI'm sorry your parcel hasn't turned up even though tracking shows it as delivered. Please check any safe place or with neighbours, if you haven't already. We'll review the delivery details and follow up on the next steps.\n\nThank you for your patience."},
+    wismo:{title:"Customer asks where their order is",type:"WISMO / tracking inquiry",priority:"Standard",route:"Verify tracking first",reason:"A status update may be enough, but the latest carrier scan and promised delivery window must be checked before replying.",reply:"Hi there,\n\nThanks for reaching out. I'm happy to help check on your order. We'll verify the latest tracking update and delivery estimate, then get back to you with the most accurate information.\n\nThanks for your patience."},
+    damaged:{title:"Item arrived damaged",type:"Damaged item / returns",priority:"High priority",route:"Human + policy review",reason:"Eligibility, evidence requirements and available remedies depend on the merchant's actual returns and replacement policy.",reply:"Hi there,\n\nI'm sorry your item arrived damaged. We understand how disappointing that is. Our team will review the details against our returns policy and confirm the available next steps.\n\nThank you for letting us know."},
+    late:{title:"Tracking has not updated",type:"Tracking delay",priority:"Needs review",route:"Check carrier + policy",reason:"A stalled scan may be normal or may indicate an exception. Check the last scan date, service level and store policy before setting expectations.",reply:"Hi there,\n\nThanks for flagging this. It looks like the tracking information may not have updated recently. We'll check the latest carrier information and review the next steps under our delivery policy.\n\nWe appreciate your patience."}
+  };
+  const buttons=[...document.querySelectorAll("[data-case]")];
+  function show(key){
+    const item=cases[key]; if(!item)return;
+    document.getElementById("case-title").textContent=item.title;
+    document.getElementById("case-type").textContent=item.type;
+    document.getElementById("case-priority").textContent=item.priority;
+    document.getElementById("case-route").textContent=item.route;
+    document.getElementById("case-reason").textContent=item.reason;
+    document.getElementById("case-reply").textContent=item.reply;
+    buttons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.case===key)));
+  }
+  buttons.forEach(button=>button.addEventListener("click",()=>show(button.dataset.case)));
+})();
+</script>
 </body></html>
