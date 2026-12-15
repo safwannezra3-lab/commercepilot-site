@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CommercePilot helps online stores triage order issues and prepare accurate customer-support replies.">
+  <title>CommercePilot AI | Order operations for online stores</title>
+  <style>
+    :root{--ink:#142033;--muted:#5d6b7d;--blue:#2457d6;--pale:#f3f6fb;--line:#e1e7f0}
+    *{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff}
+    .wrap{max-width:1080px;margin:auto;padding:0 24px}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font-weight:800;letter-spacing:-.04em;font-size:22px}.brand span{color:var(--blue)}.nav a,.button{color:inherit;text-decoration:none;font-weight:650}
+    .hero{padding:86px 0 72px;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+    .eyebrow{color:var(--blue);font-weight:750;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+    h1{font-size:clamp(40px,6vw,66px);line-height:1.04;letter-spacing:-.055em;margin:14px 0 20px}
+    .lead{font-size:19px;color:var(--muted);max-width:650px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.button{display:inline-block;padding:13px 19px;border-radius:10px;background:var(--blue);color:white}
+    .button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .panel{background:var(--pale);border:1px solid var(--line);border-radius:18px;padding:24px}
+    .case{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0}
+    .tag{font-size:11px;font-weight:750;color:#9a5a00;background:#fff3d8;padding:4px 8px;border-radius:20px}
+    .case strong{display:block;margin:7px 0 3px}.small{font-size:13px;color:var(--muted)}
+    section{padding:62px 0;border-top:1px solid var(--line)}h2{font-size:34px;letter-spacing:-.04em;margin:0 0 12px}
+    .sub{color:var(--muted);max-width:680px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+    .tile{border:1px solid var(--line);border-radius:14px;padding:21px}.tile h3{margin:0 0 8px;font-size:18px}.tile p{margin:0;color:var(--muted)}
+    .steps{counter-reset:s}.step{padding:16px 0;border-bottom:1px solid var(--line)}.step b:before{counter-increment:s;content:counter(s) ". ";color:var(--blue)}
+    .cta{background:var(--ink);color:white;border-radius:18px;padding:36px}.cta p{color:#c6d0df}
+    footer{padding:28px 0;color:var(--muted);font-size:13px}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0}.grid{grid-template-columns:1fr}h1{font-size:46px}.nav{height:64px}}
+  </style>
+</head>
+<body>
+<header class="wrap nav"><div class="brand">Commerce<span>Pilot</span> AI</div><a href="#contact">Request a pilot →</a></header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Order exception operations</div>
+      <h1>Resolve order issues with more clarity and less busywork.</h1>
+      <p class="lead">CommercePilot helps e-commerce teams organize delivery and fulfillment cases, prepare policy-aware customer replies, and route sensitive issues to a person.</p>
+      <div class="actions"><a class="button" href="mailto:hello@commercepilot.ai?subject=CommercePilot%20pilot%20enquiry">Discuss a pilot</a><a class="button secondary" href="#how">How it works</a></div>
+      <p class="small">Early pilot product. Human review remains in control. No automated refunds or customer messages.</p>
+    </div>
+    <div class="panel" aria-label="Illustrative order case dashboard">
+      <div class="small">ILLUSTRATIVE CASE QUEUE</div>
+      <div class="case"><span class="tag">HIGH PRIORITY</span><strong>Package marked delivered, customer cannot find it</strong><div class="small">Delivery exception · Human review recommended</div></div>
+      <div class="case"><span class="tag">NEEDS REVIEW</span><strong>Item arrived damaged</strong><div class="small">Returns / replacement · Check store policy</div></div>
+      <div class="case"><span class="tag">STANDARD</span><strong>Where is my order?</strong><div class="small">Tracking inquiry · Draft reply ready for review</div></div>
+      <div class="small">Example interface only — not connected to a live store.</div>
+    </div>
+  </div>
+  <section><div class="wrap"><h2>Built around the cases that interrupt your day.</h2><p class="sub">Instead of another generic chatbot, start with a clear workflow for order-related exceptions.</p>
+    <div class="grid">
+      <div class="tile"><h3>Spot the issue</h3><p>Organize WISMO, delivery exceptions, missing parcels, and damaged-item reports in one queue.</p></div>
+      <div class="tile"><h3>Prepare a reply</h3><p>Create a draft that your team can check against order details and your store policy.</p></div>
+      <div class="tile"><h3>Escalate safely</h3><p>Flag complaints and sensitive cases for human handling before any action is taken.</p></div>
+    </div>
+  </div></section>
+  <section id="how"><div class="wrap"><h2>A practical, human-reviewed workflow.</h2><div class="sub">The pilot is designed to test the workflow with a small number of real cases before deeper integrations are built.</div>
+    <div class="step"><b>Share a sample</b> — provide a small, anonymized set of order-support cases.</div>
+    <div class="step"><b>Review the triage</b> — assess categories, priorities, and suggested responses together.</div>
+    <div class="step"><b>Decide what to automate</b> — identify safe next steps based on your actual policies and feedback.</div>
+  </div></section>
+  <section><div class="wrap"><div class="cta" id="contact"><h2>Interested in an early pilot?</h2><p>We are speaking with small e-commerce teams to understand their order-support workflow. Tell us what platform you use and which order issues take the most time.</p><a class="button" href="mailto:hello@commercepilot.ai?subject=CommercePilot%20early%20pilot&body=Hi%20CommercePilot%2C%0A%0AOur%20store%20uses%3A%0AThe%20order%20issues%20we%20handle%20most%3A%0AApproximate%20monthly%20order%20volume%3A%0A%0AThanks">Email about a pilot</a><p class="small">Replace this email address with an inbox you control before publishing.</p></div></div></section>
+</main>
+<footer class="wrap">© 2026 CommercePilot AI · Early-stage product. Capabilities and integrations are subject to pilot validation.</footer>
+</body></html>

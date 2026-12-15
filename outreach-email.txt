@@ -1,0 +1,15 @@
+Subject: Quick question about order-support workload
+
+Hi [First name],
+
+I’m researching how small e-commerce teams handle order-related support cases such as “where is my order?”, delivery exceptions, missing parcels, and damaged items.
+
+I’m building CommercePilot, an early-stage workflow tool intended to help teams organize these cases and prepare customer-reply drafts for human review.
+
+Would you be open to a 15-minute conversation about how your team handles these issues today? I’m looking for honest feedback, not trying to sell an unproven integration.
+
+If useful, I can also show you the current prototype.
+
+Best,
+[Your name]
+CommercePilot AI
