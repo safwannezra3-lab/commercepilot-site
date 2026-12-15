@@ -1,0 +1,28 @@
+name: CommercePilot checks
+
+on:
+  push:
+    paths:
+      - "agent-server/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "agent-server/**"
+      - ".github/workflows/ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-agent:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent-server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check
+      - run: npm test
