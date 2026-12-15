@@ -1,0 +1,13 @@
+{
+  "name": "commercepilot-agent-server",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/index.js && node --check test/worker.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
