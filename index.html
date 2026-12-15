@@ -35,7 +35,17 @@
     .result-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}.pill{display:inline-block;border-radius:99px;background:#edf2ff;color:#2449a4;padding:5px 10px;font-size:12px;font-weight:750}
     .reply{white-space:pre-wrap;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:8px}
     .notice{background:#fff8e8;border-left:3px solid #d69a2d;padding:12px 14px;border-radius:6px;color:#654713;font-size:13px;margin-top:16px}
-    .steps{counter-reset:s}.step{padding:15px 0;border-bottom:1px solid var(--line)}.step b:before{counter-increment:s;content:counter(s) ". ";color:var(--blue)}
+
+    .workbench{margin-top:24px;border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+    .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;font-weight:750}
+    .field input,.field select,.field textarea{width:100%;border:1px solid #ccd5e2;border-radius:9px;padding:11px;font:inherit;color:var(--ink);background:#fff}
+    .field textarea{min-height:84px;resize:vertical}.field.full{grid-column:1/-1}
+    .output{margin-top:18px;padding:18px;background:var(--pale);border-radius:12px;display:none}
+    .output.show{display:block}.output pre{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+    .tool-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.micro{font-size:12px;color:var(--muted)}
+    @media(max-width:650px){.work-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+\n    .steps{counter-reset:s}.step{padding:15px 0;border-bottom:1px solid var(--line)}.step b:before{counter-increment:s;content:counter(s) ". ";color:var(--blue)}
     .cta{background:var(--ink);color:white;border-radius:18px;padding:34px}.cta p{color:#c6d0df}footer{padding:28px 0;color:var(--muted);font-size:13px}
     @media(max-width:760px){.hero{grid-template-columns:1fr;padding:54px 0}.grid{grid-template-columns:1fr}.demo-shell{grid-template-columns:1fr}.demo-list{border-right:0;border-bottom:1px solid var(--line)}h1{font-size:45px}.nav{height:64px}}
   </style>
@@ -94,7 +104,33 @@ Thank you for your patience.</div>
       <div class="tile"><h3>Escalate safely</h3><p>Flag complaints, uncertain delivery outcomes and policy-sensitive cases for human handling.</p></div>
     </div>
   </div></section>
-  <section id="how"><div class="wrap"><h2>A small pilot with measurable outcomes.</h2><p class="sub">The first step is to test whether this workflow solves a costly, frequent problem for your store.</p>
+
+  <section id="workbench"><div class="wrap">
+    <div class="eyebrow">Practical support tool · local browser demo</div>
+    <h2>Turn a support issue into a reviewed response draft.</h2>
+    <p class="sub">This workbench accepts manually entered, non-identifying case details and creates a structured triage recommendation plus a reply draft. It runs in your browser; it does not fetch orders or send messages.</p>
+    <div class="workbench">
+      <form id="triage-form">
+        <div class="work-grid">
+          <div class="field"><label for="issue-type">Issue type</label><select id="issue-type"><option value="wismo">Where is my order? (WISMO)</option><option value="delivered">Marked delivered, parcel not found</option><option value="damaged">Item arrived damaged</option><option value="stalled">Tracking has not updated</option><option value="other">Other / unclear issue</option></select></div>
+          <div class="field"><label for="tracking">Latest tracking status</label><select id="tracking"><option value="unknown">Not checked / unknown</option><option value="transit">In transit</option><option value="delivered">Marked delivered</option><option value="exception">Carrier exception</option><option value="stalled">No recent scan</option></select></div>
+          <div class="field"><label for="days">Days since last tracking update</label><input id="days" type="number" min="0" max="365" placeholder="e.g. 3"></div>
+          <div class="field"><label for="policy">Relevant store policy</label><select id="policy"><option value="unknown">Not provided — must verify</option><option value="investigate">Investigate with carrier first</option><option value="replacement">Replacement may be available after review</option><option value="refund">Refund may be available after review</option><option value="returns">Returns / damage evidence required</option></select></div>
+          <div class="field full"><label for="case-notes">Short case summary (no personal data)</label><textarea id="case-notes" maxlength="500" placeholder="Example: Customer says parcel is not at the door. Tracking says delivered yesterday."></textarea><span class="micro">Do not enter names, email addresses, phone numbers, addresses, order IDs, payment details or passwords.</span></div>
+        </div>
+        <div class="tool-actions"><button class="button" type="submit">Generate triage & reply draft</button><button class="button secondary" type="reset">Clear form</button></div>
+      </form>
+      <div class="output" id="triage-output" aria-live="polite">
+        <div class="result-row"><span class="pill" id="out-category"></span><span class="pill" id="out-priority"></span><span class="pill" id="out-route"></span></div>
+        <strong>Recommended next checks</strong><p id="out-checks"></p>
+        <strong>Customer reply draft</strong><pre id="out-reply"></pre>
+        <div class="tool-actions"><button class="button" type="button" id="copy-draft">Copy reply draft</button></div>
+        <p class="micro" id="copy-status" role="status"></p>
+        <div class="notice">Review the order facts and your actual policy before using this draft. This tool uses simple local rules, not AI. It cannot verify tracking, decide refund eligibility or contact customers.</div>
+      </div>
+    </div>
+  </div></section>
+\n  <section id="how"><div class="wrap"><h2>A small pilot with measurable outcomes.</h2><p class="sub">The first step is to test whether this workflow solves a costly, frequent problem for your store.</p>
     <div class="step"><b>Map the current process</b> — understand ticket volume, tools, issue mix and where cases get stuck.</div>
     <div class="step"><b>Test a small sample</b> — review 5–10 fictional or safely anonymized cases for classification, draft usefulness and escalation quality.</div>
     <div class="step"><b>Measure before building deeper</b> — compare handling time, rework, escalation accuracy and team feedback; only then define integration requirements.</div>
