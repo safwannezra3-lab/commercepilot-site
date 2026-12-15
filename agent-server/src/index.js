@@ -1,7 +1,7 @@
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization, A2A-Version",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, A2A-Version, MCP-Protocol-Version, Accept",
   "Access-Control-Expose-Headers": "A2A-Version",
   "A2A-Version": "1.0"
 };
@@ -110,7 +110,7 @@ export default {
       return json(agentCard(request, env));
     }
 
-    if (request.method !== "POST" || !["/", "/a2a", "/api/triage"].includes(url.pathname)) {
+    if (request.method !== "POST" || !["/", "/a2a", "/api/triage", "/mcp"].includes(url.pathname)) {
       return json({ error: "Not found" }, 404);
     }
 
@@ -119,6 +119,64 @@ export default {
     }
     if (request.headers.get("Authorization") !== `Bearer ${env.AGENT_API_TOKEN}`) {
       return json({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "Unauthorized" } }, 401);
+    }
+
+    if (url.pathname === "/mcp") {
+      let rpc;
+      try { rpc = await request.json(); }
+      catch { return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400); }
+
+      if (rpc?.jsonrpc !== "2.0" || typeof rpc.method !== "string") {
+        return json({ jsonrpc: "2.0", id: rpc?.id ?? null, error: { code: -32600, message: "Invalid JSON-RPC request" } }, 400);
+      }
+      if (rpc.method === "notifications/initialized" && !("id" in rpc)) {
+        return new Response(null, { status: 202, headers: cors });
+      }
+      const id = rpc.id ?? null;
+      if (rpc.method === "initialize") {
+        return json({
+          jsonrpc: "2.0", id,
+          result: {
+            protocolVersion: rpc.params?.protocolVersion || "2025-03-26",
+            capabilities: { tools: { listChanged: false } },
+            serverInfo: { name: "commercepilot-agent", version: "0.2.0" },
+            instructions: "Human-supervised order exception triage. Do not send customer messages or perform store actions."
+          }
+        });
+      }
+      if (rpc.method === "ping") return json({ jsonrpc: "2.0", id, result: {} });
+      if (rpc.method === "tools/list") {
+        return json({
+          jsonrpc: "2.0", id,
+          result: {
+            tools: [{
+              name: "triage_order_exception",
+              description: "Classify an anonymized e-commerce delivery or order exception and draft a human-reviewed customer reply. Does not access stores or contact customers.",
+              inputSchema: {
+                type: "object",
+                properties: { caseText: { type: "string", description: "Anonymized case facts and any supplied store policy." } },
+                required: ["caseText"],
+                additionalProperties: false
+              }
+            }]
+          }
+        });
+      }
+      if (rpc.method === "tools/call") {
+        if (rpc.params?.name !== "triage_order_exception") {
+          return json({ jsonrpc: "2.0", id, error: { code: -32602, message: "Unknown tool" } });
+        }
+        const caseText = typeof rpc.params?.arguments?.caseText === "string" ? rpc.params.arguments.caseText.trim() : "";
+        if (!caseText) return json({ jsonrpc: "2.0", id, error: { code: -32602, message: "caseText is required" } });
+        if (caseText.length > 8000) return json({ jsonrpc: "2.0", id, error: { code: -32602, message: "caseText exceeds 8,000 characters" } });
+        try {
+          const result = await runTriage(caseText, env);
+          return json({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: result }], isError: false } });
+        } catch (error) {
+          return json({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: String(error.message || error).slice(0, 500) }], isError: true } });
+        }
+      }
+      return json({ jsonrpc: "2.0", id, error: { code: -32601, message: "Method not found" } });
     }
 
     if (url.pathname === "/api/triage") {
