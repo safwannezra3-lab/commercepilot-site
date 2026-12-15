@@ -26,3 +26,15 @@ jobs:
           node-version: 22
       - run: npm run check
       - run: npm test
+
+  check-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract dashboard inline JavaScript
+        run: python -c "import re; s=open('dashboard.html', encoding='utf-8').read(); m=re.findall(r'<script>(.*?)</script>', s, re.S); assert m, 'No inline dashboard script found'; open('/tmp/dashboard.js','w',encoding='utf-8').write('\\n'.join(m))"
+      - name: Check dashboard JavaScript syntax
+        run: node --check /tmp/dashboard.js
