@@ -1,0 +1,6 @@
+name = "commercepilot-a2a"
+main = "src/index.js"
+compatibility_date = "2026-12-15"
+
+[vars]
+OPENAI_MODEL = "gpt-4.1-mini"
