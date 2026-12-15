@@ -36,14 +36,25 @@ jobs:
         env:
           WORKER_URL: https://calm-frost-9197.safwannezra3.workers.dev
         run: |
-          response="$(curl --silent --show-error --fail --retry 5 --retry-delay 5 "$WORKER_URL/health")"
-          echo "$response" | node -e '
-            let input = "";
-            process.stdin.on("data", chunk => input += chunk);
-            process.stdin.on("end", () => {
-              const health = JSON.parse(input);
-              if (health.status !== "online") process.exit(1);
-              console.log("Worker online. Auth configured:", Boolean(health.authConfigured));
-              console.log("AI configured:", Boolean(health.aiConfigured));
-            });
-          '
+          for attempt in $(seq 1 12); do
+            response="$(curl --silent --show-error "$WORKER_URL/health" || true)"
+            if echo "$response" | node -e '
+              let input = "";
+              process.stdin.on("data", chunk => input += chunk);
+              process.stdin.on("end", () => {
+                try {
+                  const health = JSON.parse(input);
+                  if (health.status !== "online") process.exit(1);
+                  console.log("Worker online. Auth configured:", Boolean(health.authConfigured));
+                  console.log("AI configured:", Boolean(health.aiConfigured));
+                } catch { process.exit(1); }
+              });
+            '; then
+              exit 0
+            fi
+            echo "Health endpoint not ready (attempt $attempt/12); retrying in 5 seconds."
+            sleep 5
+          done
+          echo "Worker deployment completed, but /health did not return the expected CommercePilot JSON."
+          echo "Last response: $response"
+          exit 1
